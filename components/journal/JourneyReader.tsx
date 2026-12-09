@@ -7,7 +7,7 @@ const stops = [
   { target: "main", title: "Welcome to my world", text: "I’m Lesley. Come along as I share the chapters of my life, with Lens as your guide." },
   { target: "about", title: "A little about me", text: "There is more to my life than my professional journey." },
   ...chapters.map((chapter, i) => ({ target: "chapter-" + (i + 1), title: chapter.title, text: chapter.place + ". " + chapter.text })),
-  { target: "story", title: "Beyond work", text: "Explore my university activities and volunteering on the life map." },
+  { target: "life-map", title: "Beyond work", text: "Explore my university activities and volunteering on the life map." },
   { target: "memories", title: "The story continues", text: "Welcome to my journal, a collection of little moments beyond work." },
 ];
 
@@ -23,7 +23,7 @@ export default function JourneyReader() {
     if (!open || !following) return;
     const id=stops[step].target;
     if(id.startsWith("chapter-"))window.dispatchEvent(new CustomEvent("life-chapter",{detail:id}));
-    const target = document.getElementById(id.startsWith("chapter-")?"story":id);
+    const target = document.getElementById(id.startsWith("chapter-")?"life-map":id);
     if (!target) return;
     target.classList.add("guide-highlight");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
