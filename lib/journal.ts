@@ -1,6 +1,6 @@
 export const site = {
   name: "Lesley Chu", linkedin: "https://www.linkedin.com/in/lesley-chu-334a93a0/",
-  portrait: "https://i.ibb.co/QK7YJhQ/about.jpg", location: "Sydney, Australia",
+  portrait: "/archive/avatar.jpeg", aboutPortrait: "/archive/about.jpeg", location: "Sydney, Australia",
   focus: "CPA · Insurance · InsurTech", currentRole: "Senior FP&A Analyst",
   currentCompany: "Tokio Marine Management Australasia",
 } as const;

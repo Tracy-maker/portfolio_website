@@ -23,6 +23,10 @@ export default function Home() {
         <div><span className="eyebrow">BASED IN</span><p>{site.location}</p></div>
         <div><span className="eyebrow">BACKGROUND</span><p>{site.focus}</p></div>
       </section>
+      <section id="about" className="about-spread" aria-labelledby="about-title">
+        <figure className="about-photo"><Image src={site.aboutPortrait} alt="Personal photograph from the original About page" fill unoptimized sizes="(max-width: 760px) 100vw, 45vw" className="about-image"/><figcaption>02 / From the original archive</figcaption></figure>
+        <div className="about-copy"><span className="eyebrow">ABOUT LESLEY</span><h2 id="about-title">More than<br/>the numbers.</h2><p>From studying accounting and finance at the University of Queensland to working in insurance and financial planning, Lesley’s journey is a record of learning, growing and taking on new responsibilities.</p><p>A qualified Australian CPA, she brings experience in financial reporting, analysis and process improvement.</p><a href="#story" className="cta">Discover the journey</a></div>
+      </section>
       <section id="story" className="journal-section" aria-labelledby="story-title">
         <div className="section-head"><span className="eyebrow">01 / THE JOURNEY</span><h2 id="story-title">A journey<br/>through time.</h2><p>Education, first steps, new responsibilities and changing perspectives.</p></div>
         <div className="timeline">
@@ -40,8 +44,11 @@ export default function Home() {
         <div className="beyond-grid">{beyondWork.map(item=><article key={item.title}><span className="eyebrow">{item.period}</span><h3>{item.title}</h3><p className="chapter-place">{item.place}</p><p>{item.text}</p></article>)}</div>
       </section>
       <section id="memories" className="journal-section journal-last" aria-labelledby="journal-title">
-        <div className="section-head"><span className="eyebrow">03 / THE JOURNAL</span><h2 id="journal-title">Life, ongoing.</h2><p>Photographs, films and reflections, when shared with permission.</p></div>
-        {entries.length === 0 ? <p className="empty-journal">No journal entries have been published yet.</p> : entries.map(entry => (
+        <div className="section-head"><span className="eyebrow">03 / THE JOURNAL</span><h2 id="journal-title">Life, ongoing.</h2><p>Photographs preserved from the original personal website.</p></div>
+        <div className="archive-gallery" aria-label="Original photo gallery">
+          {[1,8,6,7,5,2,4,3].map(n=><figure key={n}><Image src={`/archive/${n}.jpeg`} alt={`Original gallery photograph ${n}`} fill unoptimized sizes="(max-width: 760px) 46vw, 22vw" className="gallery-image"/></figure>)}
+        </div>
+        {entries.map(entry => (
           <article className="journal-entry" key={entry.id}>
             <time>{entry.date}</time><h3>{entry.title}</h3><p>{entry.body}</p>
             {entry.media?.kind === "photo" && <img src={entry.media.src} alt={entry.media.alt} loading="lazy" />}

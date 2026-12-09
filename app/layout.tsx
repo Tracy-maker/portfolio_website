@@ -18,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="journal-nav">
           <Link className="brand" href="/"><img src="/journal-mark.svg" width={38} height={38} alt="" /><span>{site.name}</span></Link>
           <nav aria-label="Main navigation">
+            <Link href="/#about">About</Link>
             <Link href="/#story">Journey</Link>
             <Link href="/#beyond">Beyond work</Link>
             <Link href="/#memories">Journal</Link>

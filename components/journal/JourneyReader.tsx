@@ -5,9 +5,10 @@ import { chapters } from "@/lib/journal";
 
 const stops = [
   { target: "main", title: "Meet Lesley", text: "Hi, I’m Lens, your story guide. Let’s discover how Lesley’s journey has unfolded, one chapter at a time." },
+  { target: "about", title: "About Lesley", text: "Discover the person behind the professional journey, with a photograph preserved from the original website." },
   ...chapters.map((chapter, i) => ({ target: "chapter-" + (i + 1), title: chapter.title, text: chapter.place + ". " + chapter.text })),
   { target: "beyond", title: "Beyond work", text: "University societies, community volunteering and a CPA qualification are also part of the story." },
-  { target: "memories", title: "The story continues", text: "You’ve reached the journal. Future photographs, films and reflections can be added here." },
+  { target: "memories", title: "The story continues", text: "You’ve reached the journal. Explore the photographs preserved from the original website." },
 ];
 
 export default function JourneyReader() {
