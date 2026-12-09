@@ -1,4 +1,5 @@
 import Image from "next/image";
+import JourneyReader from "@/components/journal/JourneyReader";
 import { site, chapters, beyondWork, entries, archiveNote } from "@/lib/journal";
 
 export default function Home() {
@@ -26,7 +27,7 @@ export default function Home() {
         <div className="section-head"><span className="eyebrow">01 / THE JOURNEY</span><h2 id="story-title">A journey<br/>through time.</h2><p>Education, first steps, new responsibilities and changing perspectives.</p></div>
         <div className="timeline">
           {chapters.map((chapter,i) => (
-            <article className="chapter" key={chapter.period}>
+            <article className="chapter" id={"chapter-" + (i+1)} key={chapter.period}>
               <div className="chapter-date"><span className="chapter-number">{String(i+1).padStart(2,"0")}</span><time>{chapter.period}</time></div>
               <div className="chapter-copy"><h3>{chapter.title}</h3><p className="chapter-place">{chapter.place}</p><p>{chapter.text}</p></div>
             </article>
@@ -48,6 +49,7 @@ export default function Home() {
           </article>
         ))}
       </section>
+      <JourneyReader />
     </>
   );
 }
