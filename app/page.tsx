@@ -1,8 +1,10 @@
 import Image from "next/image";
+import ChapterIllustration from "@/components/journal/ChapterIllustration";
+import BeyondJourney from "@/components/journal/BeyondJourney";
 import MemoryJournal from "@/components/journal/MemoryJournal";
 import LifeTrail from "@/components/journal/LifeTrail";
 import JourneyReader from "@/components/journal/JourneyReader";
-import { site, chapters, beyondWork, entries } from "@/lib/journal";
+import { site, chapters, entries } from "@/lib/journal";
 
 export default function Home() {
   return (
@@ -30,19 +32,19 @@ export default function Home() {
         <div className="about-copy"><span className="eyebrow">ABOUT ME</span><h2 id="about-title">More than<br/>the numbers.</h2><p>I came from China to Australia, where I studied accounting and finance at the University of Queensland. My career in insurance and financial planning has been a journey of learning, growing and taking on new responsibilities.</p><p>I am a qualified Australian CPA with experience in financial reporting, analysis and process improvement.</p><a href="#story" className="cta">Discover my journey</a></div>
       </section>
       <section id="story" className="journal-section" aria-labelledby="story-title">
-        <div className="section-head"><span className="eyebrow">01 / THE JOURNEY</span><h2 id="story-title">A journey<br/>through time.</h2><p>My education, first steps, new responsibilities and changing perspectives.</p></div>
-        <div className="timeline"><LifeTrail />
+        <div className="section-head"><span className="eyebrow">01 / THE JOURNEY</span><h2 id="story-title">A journey<br/>through time.</h2><p>From a suitcase and a university notebook to a career in finance — each chapter building on the last.</p></div>
+        <div className="timeline"><LifeTrail /><div className="arrival-story"><ChapterIllustration scene="arrival"/><div><span className="eyebrow">THE BEGINNING</span><h3>A new country, a new chapter.</h3><p>My journey from China to Australia was the beginning of a new chapter in education and life.</p></div></div>
           {chapters.map((chapter,i) => (
             <article className="chapter" id={"chapter-" + (i+1)} key={chapter.period}>
               <div className="chapter-date"><span className="chapter-number">{String(i+1).padStart(2,"0")}</span><time>{chapter.period}</time></div>
-              <div className="chapter-copy"><h3>{chapter.title}</h3><p className="chapter-place">{chapter.place}</p><p>{chapter.text}</p></div>
+              <div className="chapter-copy"><ChapterIllustration scene={chapter.scene}/><h3>{chapter.title}</h3><p className="chapter-place">{chapter.place}</p><p>{chapter.text}</p><p className="growth-note"><span>✦</span> {chapter.milestone}</p></div>
             </article>
           ))}
         </div>
       </section>
       <section id="beyond" className="journal-section" aria-labelledby="beyond-title">
         <div className="section-head"><span className="eyebrow">02 / BEYOND WORK</span><h2 id="beyond-title">The wider<br/>picture.</h2><p>My experiences beyond the office.</p></div>
-        <div className="beyond-grid">{beyondWork.map(item=><article key={item.title}><span className="eyebrow">{item.period}</span><h3>{item.title}</h3><p className="chapter-place">{item.place}</p><p>{item.text}</p></article>)}</div>
+        <BeyondJourney />
       </section>
       <section id="memories" className="journal-section journal-last" aria-labelledby="journal-title">
         <div className="section-head"><span className="eyebrow">03 / THE JOURNAL</span><h2 id="journal-title">Little things I keep.</h2><p>A few snapshots from my life outside work, and the little things worth keeping.</p></div>
