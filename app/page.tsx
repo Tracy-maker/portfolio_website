@@ -7,7 +7,7 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <span className="eyebrow">PERSONAL RECORD / 2010—2026</span>
+          <span className="eyebrow">LIFE, WORK &amp; EVERYTHING IN BETWEEN</span>
           <h1 id="hero-title">Lesley<br/>Chu<span>.</span></h1>
           <p className="hero-lead">Life is more than a job title.</p>
           <p className="hero-description">A record of education, professional growth and experiences beyond work.</p>
