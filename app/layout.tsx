@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./journal.css";
 import { site } from "@/lib/journal";
 
 export const metadata: Metadata = {
-  title: "Lesley Chu | Life in Chapters",
-  description: "A journal of memories and growth.",
+  title: "Lesley Chu | Life & Work",
+  description: "A personal record of education, professional growth and experiences beyond work.",
   icons: { icon: "/journal-mark.svg" },
   robots: { index: false, follow: false },
 };
@@ -15,15 +16,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="life">
         <a className="skip" href="#main">Skip to content</a>
         <header className="journal-nav">
-          <a className="brand" href="/"><img src="/journal-mark.svg" width={44} height={44} alt="" /><span>{site.name}<small>Life in chapters</small></span></a>
+          <Link className="brand" href="/"><img src="/journal-mark.svg" width={38} height={38} alt="" /><span>{site.name}</span></Link>
           <nav aria-label="Main navigation">
-            <a href="/#story">The journey</a>
-            <a href="/#memories">Memories</a>
-            <a href="/#journal">Journal</a>
+            <Link href="/#story">Journey</Link>
+            <Link href="/#beyond">Beyond work</Link>
+            <Link href="/#memories">Journal</Link>
           </nav>
+          <a className="nav-linkedin" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </header>
         <main className="journal-main" id="main">{children}</main>
-        <footer className="journal-footer"><span>Lesley Chu · Life in chapters</span><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
+        <footer className="journal-footer"><span>Lesley Chu · Life &amp; Work</span><Link href="/#main">Back to top</Link></footer>
       </body>
     </html>
   );
