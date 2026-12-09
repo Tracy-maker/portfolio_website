@@ -1,5 +1,4 @@
 import Image from "next/image";
-import LifeTrail from "@/components/journal/LifeTrail";
 
 import JourneyMap from "@/components/journal/JourneyMap";
 import MemoryJournal from "@/components/journal/MemoryJournal";
@@ -32,12 +31,11 @@ export default function Home() {
         <div className="about-copy"><span className="eyebrow">ABOUT ME</span><h2 id="about-title">More than<br/>the numbers.</h2><p>I came from China to Australia, where I studied accounting and finance at the University of Queensland. My career in insurance and financial planning has been a journey of learning, growing and taking on new responsibilities.</p><p>I am a qualified Australian CPA with experience in financial reporting, analysis and process improvement.</p><a href="#story" className="cta">Discover my journey</a></div>
       </section>
       <section id="story" className="journal-section" aria-labelledby="story-title">
-        <div className="section-head"><span className="eyebrow">01 / THE JOURNEY</span><h2 id="story-title">A journey<br/>through time.</h2><p>From a suitcase and a university notebook to a career in finance — each chapter building on the last.</p></div>
-        <div className="timeline"><LifeTrail /></div>
+        <div className="section-head"><span className="eyebrow">01 / THE JOURNEY</span><h2 id="story-title">A journey<br/>through time.</h2><p>Every turn has a story — the places, people, choices and discoveries that make up a life.</p></div>
+        <div id="life-map"><JourneyMap /></div>
       </section>
-      <section id="life-map" className="journal-section story-spread" aria-labelledby="map-title"><div className="section-head"><span className="eyebrow">02 / MY LIFE MAP</span><h2 id="map-title">A journey through time.</h2><p>Explore the moments, experiences and lessons that shaped each chapter.</p></div><JourneyMap /></section>
       <section id="memories" className="journal-section journal-last" aria-labelledby="journal-title">
-        <div className="section-head"><span className="eyebrow">03 / THE JOURNAL</span><h2 id="journal-title">Little things I keep.</h2><p>A few snapshots from my life outside work, and the little things worth keeping.</p></div>
+        <div className="section-head"><span className="eyebrow">02 / THE JOURNAL</span><h2 id="journal-title">Little things I keep.</h2><p>A few snapshots from my life outside work, and the little things worth keeping.</p></div>
         <MemoryJournal />
         {entries.map(entry => (
           <article className="journal-entry" key={entry.id}>
