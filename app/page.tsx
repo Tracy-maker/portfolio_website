@@ -1,6 +1,6 @@
 import Image from "next/image";
 import LifeTrail from "@/components/journal/LifeTrail";
-import LifeTrail from "@/components/journal/LifeTrail";
+
 import JourneyMap from "@/components/journal/JourneyMap";
 import MemoryJournal from "@/components/journal/MemoryJournal";
 import JourneyReader from "@/components/journal/JourneyReader";
