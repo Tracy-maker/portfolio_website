@@ -4,16 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { chapters } from "@/lib/journal";
 
 const stops = [
-  { target: "main", title: "Meet Lesley", text: "Hi, I’m Lens, your story guide. Let’s discover how Lesley’s journey has unfolded, one chapter at a time." },
-  { target: "about", title: "About Lesley", text: "Discover the person behind the professional journey, with a photograph preserved from the original website." },
+  { target: "main", title: "Welcome to my world", text: "I’m Lesley. Come along as I share the chapters of my life, with Lens as your guide." },
+  { target: "about", title: "A little about me", text: "There is more to my life than my professional journey." },
   ...chapters.map((chapter, i) => ({ target: "chapter-" + (i + 1), title: chapter.title, text: chapter.place + ". " + chapter.text })),
-  { target: "beyond", title: "Beyond work", text: "University societies, community volunteering and a CPA qualification are also part of the story." },
-  { target: "memories", title: "The story continues", text: "You’ve reached the journal. Explore the photographs preserved from the original website." },
+  { target: "beyond", title: "Beyond work", text: "My university activities, volunteering and professional qualification are part of my journey too." },
+  { target: "memories", title: "The story continues", text: "Welcome to my journal, a collection of little moments beyond work." },
 ];
 
 export default function JourneyReader() {
   const [step, setStep] = useState(0);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [following, setFollowing] = useState(false);
   const launch = useRef<HTMLButtonElement>(null);
   const stop = stops[step];
