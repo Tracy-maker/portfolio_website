@@ -1,5 +1,6 @@
 import Image from "next/image";
 import LifeTrail from "@/components/journal/LifeTrail";
+import LifeTrail from "@/components/journal/LifeTrail";
 import JourneyMap from "@/components/journal/JourneyMap";
 import MemoryJournal from "@/components/journal/MemoryJournal";
 import JourneyReader from "@/components/journal/JourneyReader";
@@ -34,7 +35,7 @@ export default function Home() {
         <div className="section-head"><span className="eyebrow">01 / THE JOURNEY</span><h2 id="story-title">A journey<br/>through time.</h2><p>From a suitcase and a university notebook to a career in finance — each chapter building on the last.</p></div>
         <div className="timeline"><LifeTrail /></div>
       </section>
-      <section id="life-map" className="journal-section story-spread" aria-labelledby="map-title"><div className="section-head"><span className="eyebrow">02 / MY LIFE MAP</span><h2 id="map-title">The road I’ve travelled.</h2><p>Explore the moments, experiences and lessons that shaped each chapter.</p></div><JourneyMap /></section>
+      <section id="life-map" className="journal-section story-spread" aria-labelledby="map-title"><div className="section-head"><span className="eyebrow">02 / MY LIFE MAP</span><h2 id="map-title">A journey through time.</h2><p>Explore the moments, experiences and lessons that shaped each chapter.</p></div><JourneyMap /></section>
       <section id="memories" className="journal-section journal-last" aria-labelledby="journal-title">
         <div className="section-head"><span className="eyebrow">03 / THE JOURNAL</span><h2 id="journal-title">Little things I keep.</h2><p>A few snapshots from my life outside work, and the little things worth keeping.</p></div>
         <MemoryJournal />
