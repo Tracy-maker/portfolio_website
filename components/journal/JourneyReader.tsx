@@ -24,7 +24,7 @@ export default function JourneyReader() {
     if (!target) return;
     target.classList.add("guide-highlight");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     return () => target.classList.remove("guide-highlight");
   }, [step, open, following]);
 
