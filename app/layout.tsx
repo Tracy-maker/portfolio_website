@@ -20,7 +20,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav aria-label="Main navigation">
             <Link href="/#about">About</Link>
             <Link href="/#story">Journey</Link>
-            <Link href="/#beyond">Beyond work</Link>
             <Link href="/#memories">Journal</Link>
           </nav>
           <a className="nav-linkedin" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
