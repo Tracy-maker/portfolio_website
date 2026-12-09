@@ -1,34 +1,29 @@
-import Header from "@/components/header";
-import "./globals.css";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { Provider } from "@/components/provider";
-import { Toaster } from "react-hot-toast";
-import Footer from "@/components/footer";
-
-const inter = Inter({ subsets: ["latin"] });
+import "./journal.css";
+import { site } from "@/lib/journal";
 
 export const metadata: Metadata = {
-  title: "Leslsy's_Chu | Portfolio",
-  description: "Leslsy's_Chu is an Senior Financial Planning Analyst ",
+  title: "Lesley Chu | Life in Chapters",
+  description: "A journal of memories and growth.",
+  icons: { icon: "/journal-mark.svg" },
+  robots: { index: false, follow: false },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="!scroll-smooth">
-      <body
-        className={`${inter.className} bg-gray-50 text-gray-950 relative h-[5000px] pt-28 sm:pt-36 dark:bg-[#090908] dark:text-white  selection:bg-gray-500 dark:selection:bg-gray-800`}
-      >
-        <Provider>
-          <Header />
-          {children}
-          <Footer />
-          <Toaster position="top-right" />
-        </Provider>
+    <html lang="en">
+      <body className="life">
+        <a className="skip" href="#main">Skip to content</a>
+        <header className="journal-nav">
+          <a className="brand" href="/"><img src="/journal-mark.svg" width={44} height={44} alt="" /><span>{site.name}<small>Life in chapters</small></span></a>
+          <nav aria-label="Main navigation">
+            <a href="/#story">The journey</a>
+            <a href="/#memories">Memories</a>
+            <a href="/#journal">Journal</a>
+          </nav>
+        </header>
+        <main className="journal-main" id="main">{children}</main>
+        <footer className="journal-footer"><span>Lesley Chu · Life in chapters</span><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
       </body>
     </html>
   );
