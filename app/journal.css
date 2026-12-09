@@ -60,3 +60,36 @@ body.life{font-size:17px;line-height:1.7}
 
 /* Single continuous life journey; scenes are empty until the walker arrives. */
 .single-life-journey .atlas-map{min-height:620px;aspect-ratio:1.65}.single-life-journey .atlas-vignette{pointer-events:none;width:clamp(65px,10vw,135px);height:clamp(45px,6vw,85px);box-shadow:none;border-radius:48% 48% 12% 12%}.single-life-journey .atlas-stop:disabled{cursor:default;opacity:1}.single-life-journey .atlas-dot{width:16px;height:16px;background:#f8f3e8}.single-life-journey .atlas-dot.visited{background:#859584}.single-life-journey .atlas-stop{transform:translate(-50%,-8px)}.single-life-journey .atlas-label{display:flex;position:absolute;top:23px;left:50%;transform:translateX(-50%);z-index:5;animation:atlasPage .35s ease both;animation-name:journeyReveal}.single-life-journey .atlas-girl{width:clamp(44px,5vw,65px);z-index:4}.single-life-journey .atlas-girl .atlas-leg{animation:none}.single-life-journey .atlas-girl.is-walking .atlas-leg{animation:atlasWalk .46s ease-in-out infinite alternate}.single-life-journey .atlas-girl.is-walking .atlas-leg.b{animation-direction:alternate-reverse}.single-life-journey .atlas-book-art{transform:none}.single-life-journey .atlas-stop:disabled:hover .atlas-vignette{transform:translateX(-50%);box-shadow:none}.single-life-journey .atlas-controls{min-height:48px}@keyframes journeyReveal{from{opacity:0}to{opacity:1}}@media(max-width:760px){#life-map .single-life-journey .atlas-map{min-height:450px;aspect-ratio:.86}.single-life-journey .atlas-vignette{width:54px;height:42px}.single-life-journey .atlas-label{font-size:11px;min-width:68px;padding:4px 6px}.single-life-journey .atlas-label small{font-size:9px}.single-life-journey .atlas-girl{width:44px}.single-life-journey .atlas-controls>span{font-size:9px}}@media(prefers-reduced-motion:reduce){.single-life-journey .atlas-girl.is-walking .atlas-leg,.single-life-journey .atlas-label{animation:none}}
+
+/* Full-width illustrated map and a companion story column. */
+#story.motion-section{display:block;padding:72px 0}
+.motion-section>.section-head{margin-bottom:30px;max-width:800px}
+.motion-section>.section-head h2{margin:12px 0;line-height:1.08}
+.motion-section>.section-head>p{max-width:64ch}
+.motion-invitation{font:italic 16px/1.4 Georgia,serif;color:#637662}
+.motion-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.motion-map-column,.motion-reading{min-width:0}
+#life-map .motion-layout .atlas-map{min-height:0;height:auto;aspect-ratio:1.08;background:#e5ecdc;border:1px solid #c7d2bd;border-radius:18px;isolation:isolate}
+.motion-layout .atlas-stop{transform:translate(-50%,-50%);z-index:2}
+.motion-layout .atlas-dot{width:14px;height:14px;border-color:#a58d66;box-shadow:0 0 0 2px #faf2e2}
+.motion-layout .atlas-stop[aria-pressed=true] .atlas-dot{background:#65856b;box-shadow:0 0 0 4px #66896b44}
+.motion-layout .atlas-label{top:18px;font-family:Georgia,serif;font-size:12px;padding:3px 8px;min-width:0;white-space:nowrap;max-width:120px}
+.motion-layout .atlas-label small{font-size:9px}
+.motion-layout .atlas-girl{width:clamp(34px,4vw,48px)}
+.motion-reading{border:1px solid #dfd7c8;border-radius:18px;background:#fbf8f0;display:flex;flex-direction:column;justify-content:center;overflow:hidden;min-height:0}
+.motion-reading .atlas-book{display:block;border:0;border-radius:0;background:none;box-shadow:none;min-height:0}
+.motion-reading .atlas-book-copy{padding:clamp(20px,2.7vw,38px);animation:atlasPage .4s ease both}
+.motion-reading .atlas-book-copy h3{font-size:clamp(25px,3vw,42px);line-height:1.08;margin:12px 0 18px;overflow-wrap:anywhere}
+.motion-reading .atlas-book-copy p{font-size:14px;line-height:1.65}
+.motion-reading .atlas-learning{margin-top:18px;padding-top:15px}
+.motion-reading .atlas-learning strong{font-size:23px;line-height:1.2}
+.motion-reading .atlas-milestone{font-size:16px!important}
+.motion-wait{text-align:center;padding:30px 24px;color:#71806c}
+.motion-wait-mark{display:block;font-size:42px;color:#b29c78}
+.motion-wait p{font:italic 24px/1.3 Georgia,serif;margin:10px 0}
+.motion-wait small{display:block;color:#7b786d;line-height:1.6}
+.motion-section .atlas-controls{margin-top:0}
+@media(min-width:1100px){.motion-layout{gap:32px}}
+@media(max-width:900px){.motion-layout{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}.motion-reading .atlas-book-copy{padding:18px}.motion-reading .atlas-book-copy h3{font-size:26px}.motion-reading .atlas-book-copy p{font-size:13px}}
+@media(max-width:760px){#story.motion-section{padding:46px 0}.motion-layout{grid-template-columns:1fr;gap:14px}#life-map .motion-layout .atlas-map{min-height:0;aspect-ratio:.99}.motion-layout .atlas-dot{width:11px;height:11px}.motion-layout .atlas-girl{width:36px}.motion-layout .atlas-label{font-size:10px;padding:3px 6px;top:15px}.motion-reading{min-height:140px}.motion-reading .atlas-book-copy{padding:22px}.motion-wait{padding:22px 16px}}
+@media(prefers-reduced-motion:reduce){.motion-reading .atlas-book-copy{animation:none}}

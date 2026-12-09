@@ -30,8 +30,8 @@ export default function Home() {
         <figure className="about-photo"><Image src={site.portrait} alt="Portrait from the original personal website" fill unoptimized sizes="(max-width: 760px) 100vw, 45vw" className="about-image"/><figcaption>A little more about me</figcaption></figure>
         <div className="about-copy"><span className="eyebrow">ABOUT ME</span><h2 id="about-title">More than<br/>the numbers.</h2><p>I came from China to Australia, where I studied accounting and finance at the University of Queensland. My career in insurance and financial planning has been a journey of learning, growing and taking on new responsibilities.</p><p>I am a qualified Australian CPA with experience in financial reporting, analysis and process improvement.</p><a href="#story" className="cta">Discover my journey</a></div>
       </section>
-      <section id="story" className="journal-section" aria-labelledby="story-title">
-        <div className="section-head"><span className="eyebrow">01 / THE JOURNEY</span><h2 id="story-title">A journey<br/>through time.</h2><p>Every turn has a story — the places, people, choices and discoveries that make up a life.</p></div>
+      <section id="story" className="journal-section motion-section" aria-labelledby="story-title">
+        <div className="section-head"><span className="eyebrow">01 / THE JOURNEY</span><h2 id="story-title">A Life in Motion.</h2><p>Every step carries a memory, a lesson, and a little more of who I am becoming.</p></div>
         <div id="life-map"><JourneyMap /></div>
       </section>
       <section id="memories" className="journal-section journal-last" aria-labelledby="journal-title">
