@@ -1,4 +1,5 @@
 import Image from "next/image";
+import MemoryJournal from "@/components/journal/MemoryJournal";
 import LifeTrail from "@/components/journal/LifeTrail";
 import JourneyReader from "@/components/journal/JourneyReader";
 import { site, chapters, beyondWork, entries } from "@/lib/journal";
@@ -44,10 +45,8 @@ export default function Home() {
         <div className="beyond-grid">{beyondWork.map(item=><article key={item.title}><span className="eyebrow">{item.period}</span><h3>{item.title}</h3><p className="chapter-place">{item.place}</p><p>{item.text}</p></article>)}</div>
       </section>
       <section id="memories" className="journal-section journal-last" aria-labelledby="journal-title">
-        <div className="section-head"><span className="eyebrow">03 / THE JOURNAL</span><h2 id="journal-title">Life, ongoing.</h2><p>A few snapshots from my life outside work, and the little things worth keeping.</p></div>
-        <div className="archive-gallery" aria-label="Original photo gallery">
-          {[1,8,6,7,5,2,4,3].map(n=><details className="memory" key={n}><summary><span className="memory-photo"><Image src={`/archive/${n}.jpeg`} alt={`Original archive photograph ${n}`} fill unoptimized sizes="(max-width: 760px) 90vw, 45vw" className="gallery-image"/></span><span className="memory-label">Archive / {String(n).padStart(2,"0")} <span>Open photograph +</span></span></summary><div className="memory-open"><Image src={`/archive/${n}.jpeg`} alt={`Full archive photograph ${n}`} width={1000} height={750} unoptimized/><p>A moment preserved in the original personal collection.</p></div></details>)}
-        </div>
+        <div className="section-head"><span className="eyebrow">03 / THE JOURNAL</span><h2 id="journal-title">Little things I keep.</h2><p>A few snapshots from my life outside work, and the little things worth keeping.</p></div>
+        <MemoryJournal />
         {entries.map(entry => (
           <article className="journal-entry" key={entry.id}>
             <time>{entry.date}</time><h3>{entry.title}</h3><p>{entry.body}</p>
