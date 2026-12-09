@@ -2,7 +2,6 @@ import Image from "next/image";
 import ChapterIllustration from "@/components/journal/ChapterIllustration";
 import BeyondJourney from "@/components/journal/BeyondJourney";
 import MemoryJournal from "@/components/journal/MemoryJournal";
-import LifeTrail from "@/components/journal/LifeTrail";
 import JourneyReader from "@/components/journal/JourneyReader";
 import { site, chapters, entries } from "@/lib/journal";
 
@@ -31,19 +30,16 @@ export default function Home() {
         <figure className="about-photo"><Image src={site.portrait} alt="Portrait from the original personal website" fill unoptimized sizes="(max-width: 760px) 100vw, 45vw" className="about-image"/><figcaption>A little more about me</figcaption></figure>
         <div className="about-copy"><span className="eyebrow">ABOUT ME</span><h2 id="about-title">More than<br/>the numbers.</h2><p>I came from China to Australia, where I studied accounting and finance at the University of Queensland. My career in insurance and financial planning has been a journey of learning, growing and taking on new responsibilities.</p><p>I am a qualified Australian CPA with experience in financial reporting, analysis and process improvement.</p><a href="#story" className="cta">Discover my journey</a></div>
       </section>
-      <section id="story" className="journal-section" aria-labelledby="story-title">
-        <div className="section-head"><span className="eyebrow">01 / THE JOURNEY</span><h2 id="story-title">A journey<br/>through time.</h2><p>From a suitcase and a university notebook to a career in finance — each chapter building on the last.</p></div>
-        <div className="timeline"><LifeTrail /><div className="arrival-story"><ChapterIllustration scene="arrival"/><div><span className="eyebrow">THE BEGINNING</span><h3>A new country, a new chapter.</h3><p>My journey from China to Australia was the beginning of a new chapter in education and life.</p></div></div>
+      <section id="story" className="journal-section story-spread" aria-labelledby="story-title">
+        <div className="section-head"><span className="eyebrow">01 / THE JOURNEY</span><h2 id="story-title">The road I’ve travelled.</h2><p>From a suitcase and a university notebook to a career in finance — each chapter building on the last.</p></div>
+        <nav className="story-index" aria-label="Jump to a life chapter"><a href="#arrival">The beginning</a>{chapters.map((c,i)=><a key={c.scene} href={"#chapter-"+(i+1)}>{["2010","2013","2014","2015","2017","2019","2022","2023","2024"][i]}</a>)}</nav><div className="story-river"><article id="arrival" className="river-chapter"><div className="river-art"><ChapterIllustration scene="arrival"/></div><div className="river-copy"><span className="eyebrow">THE BEGINNING</span><h3>A new country, a new chapter.</h3><p>My journey from China to Australia opened the door to a new chapter in education and life.</p></div><span className="river-node" aria-hidden="true"/></article>
           {chapters.map((chapter,i) => (
-            <article className="chapter" id={"chapter-" + (i+1)} key={chapter.period}>
-              <div className="chapter-date"><span className="chapter-number">{String(i+1).padStart(2,"0")}</span><time>{chapter.period}</time></div>
-              <div className="chapter-copy"><ChapterIllustration scene={chapter.scene}/><h3>{chapter.title}</h3><p className="chapter-place">{chapter.place}</p><p>{chapter.text}</p><p className="growth-note"><span>✦</span> {chapter.milestone}</p></div>
-            </article>
+            <article className="river-chapter chapter" id={"chapter-" + (i+1)} key={chapter.scene}><div className="river-art"><ChapterIllustration scene={chapter.scene}/></div><div className="river-copy"><time>{chapter.period}</time><h3>{chapter.title}</h3><p className="chapter-place">{chapter.place}</p><p>{chapter.text}</p><p className="river-milestone">{chapter.milestone}</p></div><span className="river-node" aria-hidden="true"/></article>
           ))}
         </div>
       </section>
-      <section id="beyond" className="journal-section" aria-labelledby="beyond-title">
-        <div className="section-head"><span className="eyebrow">02 / BEYOND WORK</span><h2 id="beyond-title">The wider<br/>picture.</h2><p>My experiences beyond the office.</p></div>
+      <section id="beyond" className="journal-section beyond-spread" aria-labelledby="beyond-title">
+        <div className="section-head"><span className="eyebrow">02 / BEYOND WORK</span><h2 id="beyond-title">The wider picture.</h2><p>My experiences beyond the office.</p></div>
         <BeyondJourney />
       </section>
       <section id="memories" className="journal-section journal-last" aria-labelledby="journal-title">
